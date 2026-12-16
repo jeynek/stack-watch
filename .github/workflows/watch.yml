@@ -1,0 +1,70 @@
+name: Watch upstream stack versions
+
+on:
+  schedule:
+    - cron: "15 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stack-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Check upstream releases
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install deps
+        run: pip install --quiet packaging
+
+      - name: Run watch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python check.py > /tmp/latest.json
+          python - <<'PY'
+          import json, os
+          d = json.load(open('/tmp/latest.json'))
+          lines = []
+          lines.append('## Stack watch summary')
+          lines.append('')
+          lines.append(f"generated_at: {d.get('generated_at')}")
+          s = d.get('summary', {})
+          lines.append(f"updates_available: {s.get('updates_available')}, security_relevant: {s.get('security_relevant')}")
+          lines.append('')
+          lines.append('| component | ours | upstream | update | security |')
+          lines.append('|---|---|---|---|---|')
+          for it in d.get('items', []):
+              lines.append(f"| {it['component']} | {it.get('ours') or '?'} | {it.get('upstream') or '?'} | {'YES' if it.get('update_available') else 'no'} | {'SECURITY' if it.get('security') else 'no'} |")
+          for w in d.get('warnings', []):
+              lines.append(f"WARNING: {w}")
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write('\n'.join(lines) + '\n')
+          print('\n'.join(lines))
+          PY
+
+      - name: Publish latest.json to data branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p publish
+          cp /tmp/latest.json publish/latest.json
+          cd publish
+          git init -b data
+          git config user.name "stack-watch-bot"
+          git config user.email "stack-watch-bot@users.noreply.github.com"
+          git add latest.json
+          git commit -m "update $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" data
