@@ -1,0 +1,145 @@
+{
+  "generated_at": "2027-01-02T12:11:35+00:00",
+  "our_version_source": "https://raw.githubusercontent.com/jeynek/operating-system/armv7/version/stable.json",
+  "summary": {
+    "items": 11,
+    "updates_available": 2,
+    "security_relevant": 0
+  },
+  "items": [
+    {
+      "component": "core",
+      "upstream_repo": "home-assistant/core",
+      "ours": "2026.12.4",
+      "upstream": "2026.12.4",
+      "update_available": false,
+      "security": false,
+      "security_reasons": [],
+      "published_at": "2026-12-28T19:50:05Z",
+      "url": "https://github.com/home-assistant/core/releases/tag/2026.12.4",
+      "notes_excerpt": "- Use a progress task to wait for the Hue link button press ([@joostlek] - [188710]) ([hue docs])\n- Fix Midea CA refrigerator humidity sensor ([@rokam] - [199042]) ([midea docs])\n- Bump aioamazondevices to 18.3.1 ([@jamesonuk] - [199199]) ([alexa_devices docs]) (dependency)\n- Fix event loop blocking in Open Router ([@bieniu] - [199305]) ([open_router docs])\n- Sync Music Assistant device name when a player is renamed on the server ([@m-u-xyz] - [199304]) ([music_assistant docs])\n- Retry Huawei LTE setup when the initial update times out ([@hod25] - [199310]) ([huawei_lte docs])\n- Fix Electrolux",
+      "python_requirement": ">=3.14.2"
+    },
+    {
+      "component": "supervisor",
+      "upstream_repo": "home-assistant/supervisor",
+      "ours": "2026.12.4",
+      "upstream": "2026.12.5",
+      "update_available": true,
+      "security": false,
+      "security_reasons": [],
+      "published_at": "2026-12-29T16:05:39Z",
+      "url": "https://github.com/home-assistant/supervisor/releases/tag/2026.12.5",
+      "notes_excerpt": ":sparkles: New Features\n- 7611 Read update source overrides from the environment @sairon\n- 7558 Raise a resolution issue when app watchdog restarts fail @IvanAlekseev\n- 7612 Allow reloading updates without the Supervisor auto update @agners\n- 7607 Break down system disk usage @erwindouna\n :bug: Bug Fixes\n- 7602 Queue thaw behind a freeze which is still in progress @agners\n- 7589 Pause git while the Supervisor AppArmor profile is replaced @agners\n- 7623 Migrate Release Drafter config to v8 syntax @agners\n- 7627 Reject outside hard links and symlinked entries on backup restore @agners\n- 7626 Use"
+    },
+    {
+      "component": "os",
+      "upstream_repo": "home-assistant/operating-system",
+      "ours": "18.5.dev1797369370",
+      "upstream": "19.0",
+      "update_available": true,
+      "security": false,
+      "security_reasons": [],
+      "published_at": "2026-12-30T21:21:25Z",
+      "url": "https://github.com/home-assistant/operating-system/releases/tag/19.0",
+      "notes_excerpt": "Changes\nHome Assistant OS 19.0 is a major release bringing significant updates to all platforms. It is based on Buildroot 2025.02.21, upgrades Docker to v29.10.2, and updates the Linux kernel to the latest stable version across all targets. The Home Assistant CLI now runs directly on the host OS instead of in a separate container, and new installations no longer include the deprecated multicast plugin.\nThis release also brings several improvements to image size and storage longevity. The root filesystem is now compressed with zstd, producing noticeably smaller OS images and update bundles (sav"
+    },
+    {
+      "component": "plugin:cli",
+      "upstream_repo": "home-assistant/plugin-cli",
+      "ours": "2026.12.0",
+      "upstream": "2026.12.0",
+      "update_available": false,
+      "security": false,
+      "security_reasons": [],
+      "published_at": "2026-12-19T12:46:29Z",
+      "url": "https://github.com/home-assistant/plugin-cli/releases/tag/2026.12.0",
+      "notes_excerpt": "What's Changed\n Bump CLI to v6.2.0 (248) [@renovate[bot]](https://github.com/apps/renovate)\n Update release-drafter/release-drafter action to v8 (247) [@renovate[bot]](https://github.com/apps/renovate)\n Bump CLI to v6.1.1 (246) [@renovate[bot]](https://github.com/apps/renovate)\n Update home-assistant/base image to 3.24-2026.11.1 (245) [@renovate[bot]](https://github.com/apps/renovate)\n Pin home-assistant/actions to the 2026.11.0 tag (244) @sairon\n Update dependency github/gh-actions-lock to v0.5.1 (243) [@renovate[bot]](https://github.com/apps/renovate)\n Drop the leading zero from the CalVer m"
+    },
+    {
+      "component": "plugin:dns",
+      "upstream_repo": "home-assistant/plugin-dns",
+      "ours": "2026.10.0",
+      "upstream": "2026.10.0",
+      "update_available": false,
+      "security": false,
+      "security_reasons": [],
+      "published_at": "2026-10-26T09:43:33Z",
+      "url": "https://github.com/home-assistant/plugin-dns/releases/tag/2026.10.0",
+      "notes_excerpt": "What's Changed\n Update home-assistant/base image to 3.24-2026.10.1 (222) [@renovate[bot]](https://github.com/apps/renovate)\n Update home-assistant/base image to 3.24-2026.10.0 (220) [@renovate[bot]](https://github.com/apps/renovate)\n Update release-drafter/release-drafter action to v7.10.0 (219) [@renovate[bot]](https://github.com/apps/renovate)\n Update release-drafter/release-drafter action to v7.9.0 (218) [@renovate[bot]](https://github.com/apps/renovate)\n Update release-drafter/release-drafter action to v7.8.0 (217) [@renovate[bot]](https://github.com/apps/renovate)\n Pin dependencies (216) "
+    },
+    {
+      "component": "plugin:multicast",
+      "upstream_repo": "home-assistant/plugin-multicast",
+      "ours": "2026.10.0",
+      "upstream": "2026.10.0",
+      "update_available": false,
+      "security": false,
+      "security_reasons": [],
+      "published_at": "2026-10-26T09:43:47Z",
+      "url": "https://github.com/home-assistant/plugin-multicast/releases/tag/2026.10.0",
+      "notes_excerpt": "What's Changed\n Update home-assistant/base image to 3.24-2026.10.1 (155) [@renovate[bot]](https://github.com/apps/renovate)\n Update home-assistant/base image to 3.24-2026.10.0 (153) [@renovate[bot]](https://github.com/apps/renovate)\n Update release-drafter/release-drafter action to v7.10.0 (152) [@renovate[bot]](https://github.com/apps/renovate)\n Update release-drafter/release-drafter action to v7.9.0 (151) [@renovate[bot]](https://github.com/apps/renovate)\n Update release-drafter/release-drafter action to v7.8.0 (150) [@renovate[bot]](https://github.com/apps/renovate)\n Pin dependencies (149) "
+    },
+    {
+      "component": "plugin:observer",
+      "upstream_repo": "home-assistant/plugin-observer",
+      "ours": "2026.08.0",
+      "upstream": "2026.08.0",
+      "update_available": false,
+      "security": false,
+      "security_reasons": [],
+      "published_at": "2026-08-11T08:16:24Z",
+      "url": "https://github.com/home-assistant/plugin-observer/releases/tag/2026.08.0",
+      "notes_excerpt": "What's Changed\n Update Go to 1.26 (270) @agners\n Bump release-drafter/release-drafter from 7.6.0 to 7.7.0 (269) [@dependabot[bot]](https://github.com/apps/dependabot)\n Bump release-drafter/release-drafter from 7 to 7.6.0 (268) [@dependabot[bot]](https://github.com/apps/dependabot)\n Bump Go builder and cosign base verification to Alpine 3.24 (267) @agners, @claude\n Add the Open Home Foundation AI Policy (265) @frenck\n Bump actions/checkout from 7.0.0 to 7.0.1 (266) [@dependabot[bot]](https://github.com/apps/dependabot)\n Bump golangci/golangci-lint-action from 9.2.1 to 9.3.0 (264) [@dependabot[b"
+    },
+    {
+      "component": "plugin:audio",
+      "upstream_repo": "home-assistant/plugin-audio",
+      "ours": "2026.10.0",
+      "upstream": "2026.10.0",
+      "update_available": false,
+      "security": false,
+      "security_reasons": [],
+      "published_at": "2026-10-26T09:44:05Z",
+      "url": "https://github.com/home-assistant/plugin-audio/releases/tag/2026.10.0",
+      "notes_excerpt": "What's Changed\n Update home-assistant/base image to 3.24-2026.10.1 (245) [@renovate[bot]](https://github.com/apps/renovate)\n Update links to the new contributors website (243) @frenck\n Update home-assistant/base image to 3.24-2026.10.0 (242) [@renovate[bot]](https://github.com/apps/renovate)\n Update release-drafter/release-drafter action to v7.10.0 (241) [@renovate[bot]](https://github.com/apps/renovate)\n Update release-drafter/release-drafter action to v7.9.0 (239) [@renovate[bot]](https://github.com/apps/renovate)\n Update release-drafter/release-drafter action to v7.8.0 (238) [@renovate[bot]"
+    },
+    {
+      "component": "addon:mosquitto",
+      "upstream_repo": "home-assistant/app-mosquitto",
+      "ours": "7.1.3",
+      "upstream": "7.1.3",
+      "update_available": false,
+      "security": false,
+      "security_reasons": [],
+      "published_at": "2026-10-27T14:02:04Z",
+      "url": "https://github.com/home-assistant/app-mosquitto/releases/tag/7.1.3",
+      "notes_excerpt": "- Stop building libwebsockets\n- Update base image to trixie-2026.10.1\n- Replace watchdog with Docker HEALTHCHECK\n- Publish app to GHCR"
+    },
+    {
+      "component": "addon:dnsmasq",
+      "upstream_repo": "home-assistant/app-dnsmasq",
+      "ours": "2.2.0",
+      "upstream": "2.2.0",
+      "update_available": false,
+      "security": false,
+      "security_reasons": [],
+      "published_at": "2026-11-12T14:05:08Z",
+      "url": "https://github.com/home-assistant/app-dnsmasq/releases/tag/2.2.0",
+      "notes_excerpt": "- Update base image to Alpine 3.24 (with dnsmasq v2.92)\n- Publish app to GHCR"
+    },
+    {
+      "component": "addon:ssh",
+      "upstream_repo": "hassio-addons/app-ssh",
+      "ours": "24.2.1",
+      "upstream": "v24.2.1",
+      "update_available": false,
+      "security": false,
+      "security_reasons": [],
+      "published_at": "2026-11-05T19:49:55Z",
+      "url": "https://github.com/hassio-addons/app-ssh/releases/tag/v24.2.1",
+      "notes_excerpt": "What’s changed\n ⬆️ Dependency updates\n- ⬆️ Update ghcr.io/hassio-addons/base Docker tag to v21.0.10 @[renovate[bot]](https://github.com/apps/renovate) (1168)\n- ⬆️ Update Python to v3.14.10-r1 @[renovate[bot]](https://github.com/apps/renovate) (1169)\n- ⬆️ Update alpine_3_24/openssh to v10.3_p1-r2 @[renovate[bot]](https://github.com/apps/renovate) (1171)"
+    }
+  ],
+  "warnings": []
+}
